@@ -18,8 +18,8 @@ importers:
         specifier: 8.3.1
         version: 8.3.1
       hono:
-        specifier: 4.13.14
-        version: 4.13.14
+        specifier: 4.13.27
+        version: 4.13.27
       valibot:
         specifier: 1.5.0
         version: 1.5.0(typescript@7.0.2)
@@ -29,10 +29,10 @@ importers:
         version: 1.65.0(@types/node@26.1.0)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(workerd@1.20261019.1)(wrangler@4.153.0(@cloudflare/workers-types@5.20261026.1)(@types/node@26.1.0))
       '@flue/cli':
         specifier: 2.1.0
-        version: 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(@types/node@26.1.0)(ai@6.0.219(zod@4.4.3))(esbuild@0.28.2)(hono@4.13.14)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(yaml@2.9.0)(zod@4.4.3)
+        version: 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(@types/node@26.1.0)(ai@6.0.219(zod@4.4.3))(esbuild@0.28.2)(hono@4.13.27)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(yaml@2.9.0)(zod@4.4.3)
       '@flue/vite':
         specifier: 2.1.0
-        version: 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.14)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)
+        version: 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.27)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
@@ -1178,6 +1178,9 @@ packages:
   '@smithy/core@3.29.1':
     resolution: {integrity: sha512-qoiY4nrk5OCu1+eIR1VB8l5DmON/oKiqrd5zZFAhXJXjJlLWQusKEW/SkBDAtGDcPaz86m9kfcE1lngU0GlM6A==}
     engines: {node: '>=18.0.0'}
+    deprecated: |-
+      Deprecated due to a bug in custom logger data redaction. Upgrade to the latest version. If you used a custom logger with this
+        version, review your logs and rotate any credentials or other secrets. See https://github.com/aws/aws-sdk-js-v3/issues/8393.
 
   '@smithy/credential-provider-imds@4.4.6':
     resolution: {integrity: sha512-B2WQ/PV/H6Jeg3lrIq6bKUfa6Hy01mtK7CGs6lhjzHA6k4aagldH6T6eEjnzKl4HI0cJnAsxfJ19pgb5PV+CVQ==}
@@ -1866,12 +1869,12 @@ packages:
     resolution: {integrity: sha512-XcuyW9qE2kJn07PkecMOBd5Vq/hMy7mmGw+idz1yblbg9N17ijJODrvPkn7/dwL3Kulj8LcRJ69DLOWf91dRUg==}
     engines: {node: '>=16.9.0'}
 
-  hono@4.13.13:
-    resolution: {integrity: sha512-CQ46U0ZkAGmbT/4UxdzzGJpacP2IeKgY4a5/tOI9AABbpOMfK739wfDXmv1usCk+3RkKj1hQy4/fjhiwa2xlrA==}
-    engines: {node: '>=16.9.0'}
-
   hono@4.13.14:
     resolution: {integrity: sha512-yhRLQ21U6qa9Hsu2N7Qcbh8tE+WKEcoErjIo56LeSGiGXGp9sA7UpE86Ui9uexb61KakiGwuHMn2QdV7w6i6kQ==}
+    engines: {node: '>=16.9.0'}
+
+  hono@4.13.27:
+    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
     engines: {node: '>=16.9.0'}
 
   http-errors@2.0.1:
@@ -3436,10 +3439,10 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@flue/cli@2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(@types/node@26.1.0)(ai@6.0.219(zod@4.4.3))(esbuild@0.28.2)(hono@4.13.14)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(yaml@2.9.0)(zod@4.4.3)':
+  '@flue/cli@2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(@types/node@26.1.0)(ai@6.0.219(zod@4.4.3))(esbuild@0.28.2)(hono@4.13.27)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(yaml@2.9.0)(zod@4.4.3)':
     dependencies:
       '@flue/runtime': 2.1.0(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(zod@4.4.3)
-      '@flue/vite': 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.14)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)
+      '@flue/vite': 2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.27)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)
       '@vercel/detect-agent': 1.2.3
       cac: 7.0.0
       minisearch: 7.2.0
@@ -3505,10 +3508,10 @@ snapshots:
       - ws
       - zod
 
-  '@flue/vite@2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.14)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)':
+  '@flue/vite@2.1.0(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(hono@4.13.27)(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(supports-color@10.2.2)(typescript@7.0.2)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(ws@8.22.0)(zod@4.4.3)':
     dependencies:
       '@flue/runtime': 2.1.0(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(supports-color@10.2.2)(typescript@7.0.2)(ws@8.22.0)(zod@4.4.3)
-      '@hono/node-server': 2.0.8(hono@4.13.14)
+      '@hono/node-server': 2.0.8(hono@4.13.27)
       agents: 0.20.1(@babel/core@8.0.6)(@babel/runtime@7.29.7)(@cloudflare/workers-types@5.20261026.1)(@modelcontextprotocol/client@2.0.0)(@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3))(@modelcontextprotocol/server@2.0.0)(ai@6.0.219(zod@4.4.3))(just-bash@3.0.2(supports-color@10.2.2))(react@19.2.7)(rolldown@1.2.15)(vite@8.3.5(@types/node@26.1.0)(esbuild@0.28.2)(yaml@2.9.0))(zod@4.4.3)
       magic-string: 1.4.1
       tinyglobby: 0.2.17
@@ -3557,13 +3560,13 @@ snapshots:
     dependencies:
       hono: 4.12.32
 
-  '@hono/node-server@2.0.8(hono@4.13.13)':
-    dependencies:
-      hono: 4.13.13
-
   '@hono/node-server@2.0.8(hono@4.13.14)':
     dependencies:
       hono: 4.13.14
+
+  '@hono/node-server@2.0.8(hono@4.13.27)':
+    dependencies:
+      hono: 4.13.27
 
   '@img/colour@1.1.0': {}
 
@@ -3746,7 +3749,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.30.0(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.4.3)':
     dependencies:
-      '@hono/node-server': 2.0.8(hono@4.13.13)
+      '@hono/node-server': 2.0.8(hono@4.13.14)
       ajv: 8.20.0
       ajv-formats: 3.0.1
       content-type: 1.0.5
@@ -3756,7 +3759,7 @@ snapshots:
       eventsource-parser: 3.1.0
       express: 5.2.1(supports-color@10.2.2)
       express-rate-limit: 8.5.2(express@5.2.1(supports-color@10.2.2))
-      hono: 4.13.13
+      hono: 4.13.14
       jose: 6.2.3
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -4647,9 +4650,9 @@ snapshots:
 
   hono@4.12.32: {}
 
-  hono@4.13.13: {}
-
   hono@4.13.14: {}
+
+  hono@4.13.27: {}
 
   http-errors@2.0.1:
     dependencies:
