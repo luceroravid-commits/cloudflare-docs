@@ -21,7 +21,7 @@
 		"valibot": "1.5.0"
 	},
 	"devDependencies": {
-		"@cloudflare/vite-plugin": "1.65.0",
+		"@cloudflare/vite-plugin": "2.1.1",
 		"@flue/cli": "2.1.0",
 		"@flue/vite": "2.1.0",
 		"typescript": "7.0.2",
